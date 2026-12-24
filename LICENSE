@@ -1,0 +1,41 @@
+GEO60 PROPRIETARY EVALUATION LICENSE
+Copyright (c) 2026 Tomás Perez Gorojovsky — All Rights Reserved.
+
+1. GRANT OF EVALUATION LICENSE
+   Permission is hereby granted, free of charge, to any individual or
+   organization obtaining a copy of the Geo60 precompiled binary library
+   (`libgeo60.so`), C header (`include/geo60.h`), Python bindings
+   (`python/geo60.py`), and example scripts (collectively, the "Software")
+   solely for the following non-commercial purposes:
+     (a) downloading and executing the Software on local or benchmark systems;
+     (b) performing blackbox performance, latency, accuracy, and invariance
+         audits against public or private datasets; and
+     (c) reproducing and citing published benchmark results.
+
+2. RESTRICTIONS
+   You may NOT, directly or indirectly:
+     (a) reverse engineer, decompile, disassemble, reconstruct, or attempt
+         to derive the source code, internal algorithms, lookup tables, or
+         encoding mathematics of the compiled binary (`libgeo60.so`);
+     (b) use the Software, in whole or in part, in any commercial product,
+         hosted service, SaaS API, or production deployment without a
+         separate written commercial license from the Copyright Holder;
+     (c) redistribute modified versions of the compiled binary or remove
+         proprietary notices and license files.
+
+3. OWNERSHIP
+   All intellectual property rights in the Software and its underlying
+   algorithms remain the exclusive property of Tomás Perez Gorojovsky.
+   No license or right is granted by implication, estoppel, or otherwise,
+   except as expressly stated in Section 1.
+
+4. DISCLAIMER OF WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES,
+   OR OTHER LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE
+   SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+For commercial licensing, ARM64/Windows/macOS builds, or OEM integration
+inquiries, contact the Copyright Holder.

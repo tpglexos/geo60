@@ -1,0 +1,9 @@
+# Ignore Python bytecode caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Explicitly keep the prebuilt blackbox binary
+!bin/
+!bin/linux-x86_64/
+!bin/linux-x86_64/libgeo60.so
