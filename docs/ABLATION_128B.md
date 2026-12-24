@@ -1,6 +1,8 @@
-# Blackbox Ablation & External Replication (`geo60 v0.1.1`)
+# Historical Blackbox Ablation (`geo60 v0.1.1`)
 
-## 1. Empirical Ablations on Sealed `libgeo60.so` (`N = 1,400` MPEG-7 Masks)
+> **Historical Note:** The tables below were measured on the historical `v0.1.1` binary (`SHA-256: 01c64946035dba49ef9f05b8bfe051e48ed83e001ebd686f3029d5e80fe2ed9a`). For current `v0.2.0` (`c8a91f15...`) benchmarks, perturbations, and `AoS`/`SoA` scaling, see [`../BENCHMARKS_V020.md`](../BENCHMARKS_V020.md).
+
+## 1. Empirical Ablations on Sealed `v0.1.1` `libgeo60.so` (`N = 1,400` MPEG-7 Masks)
 
 Measured directly against `bin/linux-x86_64/libgeo60.so` (`SHA-256: 01c64946...`) on `1,400` standardized `256×256` MPEG-7 binary masks (`1,030` solids / `370` with holes via `cv2.findContours(RETR_CCOMP)`). Search latencies below use **2 warmup rounds + median of 5 runs** (`200` queries per run). Prefix-masking rows zero out bytes externally in the `AlignedBank` buffer before calling `geo60_pairwise_matrix_128` / `geo60_search_top1_128`.
 

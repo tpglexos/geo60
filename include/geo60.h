@@ -17,7 +17,7 @@ extern "C" {
 /** Fixed descriptor size in bytes (2 x 64-byte L1 cache lines). */
 #define GEO60_BYTECODE_LEN 128
 
-/** Required alignment for contiguous descriptor banks. */
+/** Recommended alignment for optimal cache-line throughput (v0.2.0+ also tolerates unaligned buffers via vmovdqu). */
 #define GEO60_BYTECODE_ALIGN 64
 
 /** Sentinel distance returned when a pair is rejected by Slot-0 early pruning. */
