@@ -1,4 +1,4 @@
-# `geo60` (`v0.2.0`) — 128-Byte Fixed-Point Geometric Engine (Evaluation Binary)
+# `geo60` (`v0.2.1`) — 128-Byte Fixed-Point Geometric Engine (Evaluation Binary)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25589203.svg)](https://doi.org/10.5281/zenodo.25589203)
 
 **Zero-dependency, 100% CPU, 128-byte fixed-point geometric shape encoder and AVX2 SIMD matcher distributed as a precompiled evaluation shared library (`libgeo60.so`) with a C ABI and Python bindings.**
