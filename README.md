@@ -8,19 +8,24 @@
 - **Header-Based Early-Reject Filter (`PruneMode`):** Supports `Off`, `Conservative`, `Moderate`, and `Aggressive` symmetric candidate filtering on header metadata before running the weighted L1 SAD kernel (`Conservative` is a heuristic header gate, not an exact L1 lower bound).
 - **Evaluation Binary Distribution:** Shipped as a stripped native binary (`bin/linux-x86_64/libgeo60.so`, `SHA-256` anchored below) exposing the 8 documented C ABI symbols in [`include/geo60.h`](include/geo60.h). This allows independent blackbox verification of accuracy and latency on another `x86_64` machine, **but does not allow auditing the encoder source code** (see [`LICENSE`](LICENSE)).
 
-### `v0.2.0` At-a-Glance (`taskset -c 0`, AMD Ryzen 7 5700X)
+### `v0.2.0` / `v0.2.1` At-a-Glance (`taskset -c 0`, AMD Ryzen 7 5700X)
+
+*(Note: `v0.2.1` keeps the `v0.2.0` binary `c8a91f15...` unchanged and adds the `Swedish Leaf` external evaluation and adapter.)*
 
 | Benchmark | `v0.1.1` (`01c649...`) | `v0.2.0` (`c8a91f...`) | Notes |
 |---|---:|---:|---|
-| `50k real_mpeg7_planted` (`Off`, e2e mean) | `398.34 µs` (`2,490.6 QPS`) | **`161.38 µs` (`6,110.3 QPS`)** | **`2.47×`** from branchless header-weight fusion (not `vmovdqu`, which ensures unaligned safety) |
-| `50k real_mpeg7_planted` (`Conservative`, 31.58% pruned) | `383.46 µs` (`2,590.0 QPS`) | **`218.37 µs` (`4,529.7 QPS`)** | `1.75×` e2e |
-| `50k synthetic_only` (`Off`, e2e mean) | `187.35 µs` (`5,266.5 QPS`) | **`160.98 µs` (`6,122.2 QPS`)** | `1.16×` e2e (runs with zero external datasets) |
-| Out-of-L3 `AoS 1M` (`122.07 MiB`, `Off`) | `8,402.01 µs` med (`118.3 QPS`) | **`4,424.90 µs` mean (`225.9 QPS`)** | `1.90×` (`4,369.11 µs` median) |
+| `50k real_mpeg7_planted` (`Off`, e2e mean) | `398.34 µs` (`2,490.6 QPS`) | **`161.38 µs` (`6,110.3 QPS`)** | **`2.47×` mean latency** (`2.45×` e2e QPS) from branchless header-weight fusion (not `vmovdqu`, which ensures unaligned safety) |
+| `50k real_mpeg7_planted` (`Conservative`, 31.58% pruned) | `383.46 µs` (`2,590.0 QPS`) | **`218.37 µs` (`4,529.7 QPS`)** | **`1.76×` mean latency** (`1.75×` e2e QPS) |
+| `50k synthetic_only` (`Off`, e2e mean) | `187.35 µs` (`5,266.5 QPS`) | **`160.98 µs` (`6,122.2 QPS`)** | **`1.16×` mean latency** (runs with zero external datasets) |
+| Out-of-L3 `AoS 1M` (`122.07 MiB`, `Off`) | `8,402.01 µs` med (`118.3 QPS`) | **`4,369.11 µs` med (`225.9 QPS`)** | **`1.92×` median latency** (`4,424.90 µs` mean) |
 | `SoA` DRAM Crossover (`N = 500k`, `soa_dram_crossover.c`) | — | **`~25%` survivors (`>= 75%` pruning)** | Measured vs. linear **`SoA Off`** (`1,835.29 µs/q`), not `AoS Off` (`2,272.56 µs` mean) |
-| `MPEG-7` (`1,400` shapes, `Off` / `Cons`) | `97.29%` Top-1 · `80.49% / 80.60%` | `97.29%` Top-1 · `80.43% / 80.52%` | vs. `Radial-128B` `88.93% / 56.68%` · `FD-128B` `79.00% / 50.65%` |
+| `MPEG-7` (`1,400` shapes, `Off` / `Cons`) | `97.29%` Top-1 · `80.49% / 80.60%` | `97.29%` Top-1 · `80.43% / 80.52%` | `Radial-128B` `88.93% / 56.68%` · `FD-128B` `79.00% / 50.65%` (recorded in [`BENCHMARKS_V020.md`](BENCHMARKS_V020.md)) |
+| `Swedish Leaf` (`1,125` shapes, `15` cls, `0` clipped) | — | **`94.13%` Top-1 · `74.82% / 75.14%`** | `eval_external_dataset.py --otsu --invert --canvas 256` ([`results_swedish_leaf_v020.json`](results_swedish_leaf_v020.json)); `Cons` prunes `18.54%` (`299` true-class vs. `3,400` impostors out of Top-150); vs. `Radial-128B` `79.20% / 51.75%` · `FD-128B` `78.76% / 56.22%` |
 | `Kimia-99` external sanity check (`99` shapes, `9` cls) | `98.99%` Top-1 · `97.15% / 97.25%` | `98.99%` Top-1 · `97.06% / 97.15%` | vs. `FD-128B` `80.81% / 77.23%` |
 
-**`v0.1.1 → v0.2.0` `[70..79]` Desaturation Trade-Offs:** `MPEG-7` Bullseye `80.49% → 80.43%` (`Off`) / `80.60% → 80.52%` (`Conservative`); `Kimia-99` Bullseye `97.15% → 97.06%` (`Off`) / `97.25% → 97.15%` (`Conservative`); `rot_53_scale_1.4` (`512×512`, `0/1400` clipped) **`94.29% → 95.71%`** (`SelfMed 107.5 → 98.0`); `occlude_20pct` (`N = 140`) **`52.86% → 57.14%`**; `encode()` `256×256` median (`taskset -c 0`) `209.63 → 247.29 µs`.
+**`[70..79]` Desaturation Trade-Offs (`v0.1.1 → v0.2.0`):** `MPEG-7` Bullseye `80.49% → 80.43%` (`Off`) / `80.60% → 80.52%` (`Conservative`); `Kimia-99` Bullseye `97.15% → 97.06%` (`Off`) / `97.25% → 97.15%` (`Conservative`); `rot_53_scale_1.4` (`512×512`, `0/1400` clipped) **`94.29% → 95.71%`** (`SelfMed 107.5 → 98.0`); `occlude_20pct` (`N = 140`) **`52.86% → 57.14%`**.
+
+**General Encoder Changes (`v0.1.1 → v0.2.0`):** `encode()` `256×256` median (`taskset -c 0`, `120` masks) `209.63 → 247.29 µs` (`+18.0%`).
 
 *(Note: External datasets — `MPEG-7`, `Kimia-99`, `Swedish Leaf` — are **not** bundled in this repository; only `synthetic_only` and `soa_dram_crossover.c` run without additional downloads.)*
 

@@ -1,0 +1,40 @@
+{
+  "n_images": 1125,
+  "n_classes": 15,
+  "per_class_min": 75,
+  "bullseye_k": 150,
+  "binarize": "otsu",
+  "invert": true,
+  "canvas": 256,
+  "clipped_count": 0,
+  "geo60_off": {
+    "top1_pct": 94.13,
+    "bullseye_pct": 74.82,
+    "pruned_pairs": 0,
+    "pruned_pct": 0.0
+  },
+  "geo60_conservative": {
+    "top1_pct": 94.13,
+    "bullseye_pct": 75.14,
+    "pruned_pairs": 234710,
+    "pruned_pct": 18.54
+  },
+  "geo60_moderate": {
+    "top1_pct": 94.13,
+    "bullseye_pct": 75.47,
+    "pruned_pairs": 415400,
+    "pruned_pct": 32.82
+  },
+  "conservative_vs_off_bullseye": {
+    "impostors_pruned_out": 3400,
+    "true_class_pruned_out": 299
+  },
+  "fd_128b": {
+    "top1_pct": 78.76,
+    "bullseye_pct": 56.22
+  },
+  "radial_128b": {
+    "top1_pct": 79.2,
+    "bullseye_pct": 51.75
+  }
+}
